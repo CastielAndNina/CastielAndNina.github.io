@@ -198,19 +198,19 @@ body.lang-zh [data-lang="en"] { display: none; }
   font-size: 0.78rem;
   letter-spacing: 0.45em;
   color: rgba(255,255,255,0.65);
-  margin-bottom: 10px;
+  margin-bottom: 28px;
   animation: heroEyebrow 1.4s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-script {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(60px, 13vw, 160px);
+  font-size: clamp(40px, 8.7vw, 107px);
   white-space: nowrap;
   color: #ffffff;
   font-weight: 400;
   line-height: 1.08;
   text-shadow: 0 3px 24px rgba(0,0,0,0.35);
-  margin-bottom: 16px;
+  margin-bottom: 32px;
   animation: heroTitle 1.8s 1.0s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -519,20 +519,34 @@ body.lang-zh [data-lang="en"] { display: none; }
   box-shadow:
     inset 0 0 0 2px rgba(0,0,0,0.9),
     inset 0 0 0 3px rgba(255,255,255,0.04),
-    inset 0 0 28px rgba(0,0,0,0.6);
+    inset 0 0 70px rgba(0,0,0,0.85);
 }
 
-/* 扫描线遮罩 */
+/* 斑驳颗粒感 — SVG noise 叠在色彩之上 */
+.film-screen::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* 扫描线 + 竖向划痕 + 径向暗角 */
 .film-screen::after {
   content: '';
   position: absolute; inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 3px,
-    rgba(0,0,0,0.10) 3px,
-    rgba(0,0,0,0.10) 4px
-  );
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0,0,0,0.14) 2px,
+      rgba(0,0,0,0.14) 3px
+    ),
+    radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.60) 100%);
   pointer-events: none;
   z-index: 10;
 }
@@ -1225,7 +1239,7 @@ footer {
    RESPONSIVE
 ══════════════════════════════ */
 @media (max-width: 420px) {
-  .hero-script { font-size: 52px; }
+  .hero-script { font-size: 35px; }
   .cd-item { padding: 0 14px; }
   .collage-photos { height: 340px; }
   .portraits { gap: 14px; }
