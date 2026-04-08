@@ -1,0 +1,1238 @@
+/* ═══════════════════════════════════════
+   Wedding Invitation — style.css
+   Castiel & Nina · 2026
+   Style: Modern minimal, magazine editorial
+═══════════════════════════════════════ */
+
+/* ── DESIGN TOKENS ── */
+:root {
+  --white:   #FFFFFF;
+  --off:     #F8F6F2;
+  --light:   #F0EDE7;
+  --ink:     #1C1917;
+  --muted:   #6B6560;
+  --soft:    #9B9390;
+  --gold:    #A8906C;
+  --line:    #D6CFC5;
+  --film-bg: #11100d;
+}
+
+/* ── GLOBAL ── */
+* {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── ENTRY OVERLAY ── */
+#entry-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #1e1b18 center/cover no-repeat;
+  background-image: url('images/hero.jpg');
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.8s ease;
+}
+
+/* 照片上加暗色蒙版，让文字清晰 */
+#entry-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+#entry-overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.entry-inner {
+  position: relative;
+  z-index: 1;
+  padding: 40px 24px;
+  animation: fadeUp 1s 0.3s both;
+}
+
+.entry-sub {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 16px;
+}
+
+.entry-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(62px, 18vw, 130px);
+  color: #ffffff;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  text-shadow: 0 4px 32px rgba(0,0,0,0.4);
+}
+
+.entry-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.5em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 52px;
+}
+
+.entry-btn-wrap {
+  margin-bottom: 20px;
+}
+
+.entry-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.85);
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  padding: 14px 40px;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.entry-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.entry-hint {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.25);
+  display: block !important; /* 覆盖语言切换的 display:none */
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Noto Serif SC', serif;
+  overflow-x: hidden;
+}
+
+/* ── LANGUAGE ── */
+body.lang-en [data-lang="zh"] { display: none; }
+body.lang-zh [data-lang="en"] { display: none; }
+
+/* ── LANGUAGE SWITCHER ── */
+#lang-sw {
+  position: fixed;
+  top: 18px; right: 18px;
+  z-index: 1000;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 7px 14px;
+  backdrop-filter: blur(10px);
+}
+.lang-btn {
+  background: none; border: none;
+  font-size: 0.72rem; letter-spacing: 0.1em;
+  cursor: pointer; color: var(--soft);
+  font-family: 'Cormorant Garamond', serif;
+  padding: 0; line-height: 1;
+  transition: color 0.2s;
+}
+.lang-btn.active { color: var(--ink); font-weight: 600; }
+.lang-btn:not(.active):hover { color: var(--muted); }
+.lang-pipe { color: var(--line); font-size: 0.8rem; line-height: 1; }
+
+/* ══════════════════════════════
+   1. HERO
+══════════════════════════════ */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 580px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-color: #2a2520;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: kenBurns 26s ease-in-out infinite alternate;
+  transform-origin: center center;
+}
+
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.08) 0%,
+    rgba(0,0,0,0.45) 60%,
+    rgba(0,0,0,0.65) 100%
+  );
+}
+
+.hero-content {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 28vh 24px 0;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.45em;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 10px;
+  animation: heroEyebrow 1.4s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(60px, 13vw, 160px);
+  white-space: nowrap;
+  color: #ffffff;
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 3px 24px rgba(0,0,0,0.35);
+  margin-bottom: 16px;
+  animation: heroTitle 1.8s 1.0s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-date-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.5em;
+  color: rgba(255,255,255,0.7);
+  animation: heroDate 1s 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ══════════════════════════════
+   2. INTRO
+══════════════════════════════ */
+#intro {
+  padding: 64px 24px 0;
+  text-align: center;
+  background: var(--white);
+}
+
+.intro-names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.intro-person { text-align: center; }
+
+.intro-name-en {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(72px, 14vw, 112px);
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.intro-name-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(11px, 2vw, 13px);
+  font-weight: 300;
+  color: var(--soft);
+  letter-spacing: 0.12em;
+}
+
+.intro-slash {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 34px);
+  color: var(--line);
+  line-height: 1;
+}
+
+.heart-mark {
+  font-size: 0.8rem;
+  color: var(--gold);
+  text-align: center;
+  margin: 6px 0 24px;
+}
+
+/* Display title used across sections */
+.display-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(26px, 7.5vw, 52px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.subtitle-ch {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: 0.18em;
+  margin-bottom: 44px;
+}
+
+/* Nav-strip: FALL IN · LOVE · WEDDING */
+.nav-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+  margin-top: 44px;
+}
+
+.nav-strip span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.38em;
+  color: var(--soft);
+  text-transform: uppercase;
+  flex: 1;
+  text-align: center;
+}
+
+/* ══════════════════════════════
+   3. FULL PHOTO BLOCK
+══════════════════════════════ */
+.full-photo-block {
+  width: 100%;
+}
+
+.full-photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #c8c2bc center/cover no-repeat;
+  min-height: 260px;
+}
+
+.photo-caption-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.83rem;
+  color: var(--soft);
+  text-align: center;
+  padding: 18px 24px;
+  background: var(--white);
+  letter-spacing: 0.04em;
+}
+
+/* ══════════════════════════════
+   4. INVITE TEXT
+══════════════════════════════ */
+#invite-text {
+  padding: 64px 24px;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.invite-body p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(14px, 2.6vw, 16px);
+  line-height: 2.6;
+  color: var(--ink);
+  font-weight: 300;
+}
+
+.invite-en {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic;
+  color: var(--muted) !important;
+  font-size: clamp(13px, 2.2vw, 15px) !important;
+  line-height: 2 !important;
+  margin-top: 24px;
+}
+
+/* ══════════════════════════════
+   5. MY LOVER
+══════════════════════════════ */
+#lovers {
+  padding: 48px 24px 56px;
+  text-align: center;
+  background: var(--ink);
+}
+
+.lovers-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(15px, 2.4vw, 18px);
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+  margin: 10px 0 0;
+}
+
+#lovers .display-title {
+  color: rgba(255,255,255,0.92);
+}
+
+.portraits {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 36px;
+  max-width: 460px;
+  margin-left: auto; margin-right: auto;
+}
+
+.portrait { flex: 1; text-align: center; }
+
+.portrait-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #d0c8c0 center/cover no-repeat;
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-ph {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #d8d2cc, #cac4be);
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.8rem;
+  color: rgba(42,32,24,0.35);
+  letter-spacing: 0.1em;
+}
+
+/* When background-image is applied via JS, hide the placeholder */
+.portrait-img[style*="url"] .portrait-ph { display: none; }
+
+.portrait-bar {
+  width: 1px; height: 22px;
+  background: rgba(255,255,255,0.2);
+  margin: 14px auto 10px;
+}
+
+.portrait-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+/* ══════════════════════════════
+   6. POEM
+══════════════════════════════ */
+#poem {
+  padding: 64px 24px 0;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.poem-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(15px, 2.8vw, 18px);
+  line-height: 2.6;
+  color: var(--ink);
+  font-weight: 300;
+  margin-bottom: 22px;
+}
+
+.poem-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.poem-quote-open,
+.poem-quote-close {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 12vw, 72px);
+  color: var(--line);
+  line-height: 0.7;
+}
+
+.poem-quote-open {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.poem-quote-close {
+  text-align: right;
+  margin-top: 12px;
+  margin-bottom: 44px;
+}
+
+/* ══════════════════════════════
+   7. FILM STRIP
+══════════════════════════════ */
+#film-strip {
+  background: var(--film-bg);
+  padding: 20px 0 0;
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), inset 0 -1px 0 rgba(255,255,255,0.03);
+}
+
+.film-frame {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Film sprocket holes — SVG rounded-rect perforations */
+.film-holes {
+  flex-shrink: 0;
+  width: 38px;
+  background-color: var(--film-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='32'%3E%3Crect width='38' height='32' fill='%2311100d'/%3E%3Crect x='7' y='6' width='24' height='18' rx='3' fill='%230a0907'/%3E%3Crect x='8' y='7' width='22' height='4' rx='2' fill='rgba(255,255,255,0.06)'/%3E%3Crect x='8' y='20' width='22' height='2' rx='1' fill='rgba(0,0,0,0.4)'/%3E%3C/svg%3E");
+  background-size: 38px 32px;
+}
+
+/* Single film screen */
+.film-screen {
+  flex: 1;
+  aspect-ratio: 16/10;
+  position: relative;
+  overflow: hidden;
+  background: #1e1b18;
+  box-shadow:
+    inset 0 0 0 2px rgba(0,0,0,0.9),
+    inset 0 0 0 3px rgba(255,255,255,0.04),
+    inset 0 0 28px rgba(0,0,0,0.6);
+}
+
+/* 扫描线遮罩 */
+.film-screen::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,0.10) 3px,
+    rgba(0,0,0,0.10) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.film-empty {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.18);
+  text-align: center;
+  line-height: 1.9;
+}
+
+/* 双缓冲 slide — 只有 2 个 div 交替复用，避免 DOM 增删卡顿 */
+.film-slide {
+  position: absolute; inset: 0;
+  background: center/cover no-repeat;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: sepia(0.22) contrast(1.08) saturate(0.82);
+}
+
+/* 新图：从正面轻柔飞入 */
+.film-slide.entering {
+  animation: filmZoomIn 1.1s ease forwards;
+  z-index: 2;
+}
+
+/* 旧图：缓慢淡出 */
+.film-slide.leaving {
+  animation: filmFadeOut 1s ease forwards;
+  z-index: 1;
+}
+
+@keyframes filmZoomIn {
+  from { transform: scale(1.1); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes filmFadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.96); }
+}
+
+.film-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 32px 14px;
+}
+
+.film-label-row span {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: rgba(218, 155, 60, 0.45);
+  text-transform: uppercase;
+}
+
+.film-counter {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.35) !important;
+  letter-spacing: 0.15em !important;
+}
+
+/* ══════════════════════════════
+   8. COUNTDOWN
+══════════════════════════════ */
+#countdown-section {
+  position: relative;
+  padding: 64px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cd-bg {
+  position: absolute; inset: 0;
+  background: #2a2520 center/cover no-repeat;
+  background-image: linear-gradient(160deg, #3a3530 0%, #1a1612 100%);
+}
+
+.cd-overlay {
+  position: absolute; inset: 0;
+  background: rgba(20,18,15,0.55);
+}
+
+.cd-grid {
+  position: relative; z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+}
+
+.cd-item {
+  padding: 0 20px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.cd-item:last-child { border-right: none; }
+
+.cd-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 10vw, 72px);
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1;
+  display: block;
+}
+
+.cd-lbl {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.5);
+  display: block;
+  margin-top: 8px;
+}
+
+/* ══════════════════════════════
+   9. QUOTE 1
+══════════════════════════════ */
+#quote1 {
+  padding: 72px 24px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.quote-main {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(14px, 2.7vw, 17px);
+  line-height: 2.5;
+  color: var(--ink);
+  font-weight: 300;
+}
+
+.quote-en {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic;
+  color: var(--muted) !important;
+}
+
+/* ══════════════════════════════
+   10. COLLAGE
+══════════════════════════════ */
+#collage {
+  background-color: var(--light);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(180,160,130,0.055) 3px,
+    rgba(180,160,130,0.055) 4px
+  );
+  padding: 64px 24px 72px;
+}
+
+.collage-inner {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.collage-photos {
+  position: relative;
+  height: 420px;
+  margin-bottom: 36px;
+}
+
+.col-photo {
+  position: absolute;
+  background: #c0bab4 center/cover no-repeat;
+  border: 3px solid var(--white);
+  border-radius: 1px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.col-ph { width: 100%; height: 100%; }
+
+.col-a {
+  width: 53%; aspect-ratio: 3/4;
+  top: 0; left: 0;
+  transform: rotate(-2.5deg);
+  z-index: 1;
+  background-color: #c8c2bc;
+}
+
+.col-b {
+  width: 53%; aspect-ratio: 3/4;
+  bottom: 0; right: 0;
+  transform: rotate(2.5deg);
+  z-index: 2;
+  background-color: #bfb9b3;
+}
+
+.collage-text { text-align: center; }
+
+.slash-thin {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--soft);
+  display: block;
+  margin: 10px 0;
+}
+
+.collage-quote {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.88rem;
+  line-height: 2.2;
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 10px;
+}
+
+/* calendar widget — used inside About Wedding → Time */
+.calendar-photo-wrap {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.calendar-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: #2a2520 center/cover no-repeat;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.cal-ph {
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, #2d2a26 0%, #1c1a18 100%);
+}
+
+.calendar-photo[style*="url"] .cal-ph { display: none; }
+
+.calendar-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-start;
+  color: white;
+  padding: 32px 24px 24px;
+  background: rgba(0,0,0,0.38);
+  gap: 18px;
+}
+
+.cal-mini {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 3px;
+  padding: 16px 20px;
+  width: 90%;
+}
+
+.cal-header-row, .cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 6px;
+  gap: 2px;
+}
+
+.cal-header-row {
+  color: rgba(255,255,255,0.4);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 7px;
+  margin-bottom: 10px;
+}
+
+.cal-today {
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  color: white;
+  font-weight: 600;
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  margin: auto;
+}
+
+.cal-date-info {
+  text-align: center;
+}
+
+.cal-weekday {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.8;
+}
+
+.cal-weekday-en {
+  font-style: italic;
+}
+
+.cal-lunar {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 5px;
+}
+
+/* ══════════════════════════════
+   DRESSCODE + TIPS content styles
+   (sections now live inside #about-wedding)
+══════════════════════════════ */
+.dress-body p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(13px, 2.5vw, 15px);
+  line-height: 2.4;
+  color: var(--ink);
+  font-weight: 300;
+  margin-bottom: 36px;
+}
+
+.dress-body-en {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic;
+  color: var(--muted) !important;
+  line-height: 2 !important;
+}
+
+.dress-swatches {
+  display: flex;
+  justify-content: center;
+}
+
+.swatch {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  flex-shrink: 0;
+}
+
+.swatch + .swatch {
+  margin-left: -10px;
+}
+
+.tips-body {
+  max-width: 480px;
+  margin: 0 auto 52px;
+}
+
+.tips-body p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(13px, 2.5vw, 15px);
+  line-height: 2.4;
+  color: var(--ink);
+  font-weight: 300;
+}
+
+.tips-body-en {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic;
+  color: var(--muted) !important;
+  line-height: 2 !important;
+}
+
+.tips-photos {
+  display: flex;
+  gap: 5px;
+  max-width: 900px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.tips-col-left {
+  flex: 1;
+}
+
+.tips-col-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tips-photo {
+  background: #c8c2bc center/cover no-repeat;
+}
+
+.tips-col-left .tips-photo {
+  height: 100%;
+  background-position: 70% center;
+}
+
+.tips-col-right .tips-photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════
+   14. QUOTE 2 + PHOTO
+══════════════════════════════ */
+#quote2 {
+  background: var(--white);
+}
+
+.q2-photo {
+  aspect-ratio: 4/3;
+  background-color: #c8c2bc;
+  position: relative;
+}
+
+.q2-ph {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #d0cac4, #c0bab4);
+}
+
+.q2-photo[style*="url"] .q2-ph { display: none; }
+
+.quote2-text {
+  padding: 44px 24px 60px;
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.slash-deco {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--soft);
+  display: block;
+  margin-bottom: 18px;
+}
+
+.quote2-text p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(13px, 2.5vw, 15px);
+  line-height: 2.4;
+  color: var(--ink);
+  font-weight: 300;
+}
+
+/* ══════════════════════════════
+   ABOUT WEDDING
+══════════════════════════════ */
+#about-wedding {
+  background-color: var(--off);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(180,160,130,0.055) 3px,
+    rgba(180,160,130,0.055) 4px
+  );
+  padding: 64px 24px 80px;
+}
+
+.aw-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.aw-main-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(38px, 10vw, 58px);
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.aw-main-sub {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--muted);
+}
+
+.aw-block {
+  max-width: 500px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+
+.aw-block:last-child { margin-bottom: 0; }
+
+.aw-block-wide {
+  max-width: 900px;
+}
+
+.aw-block-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.aw-block-label em { font-style: italic; }
+
+.aw-rule {
+  height: 1px;
+  background: var(--line);
+  margin-bottom: 28px;
+}
+
+/* Timeline */
+.aw-timeline { text-align: left; }
+
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-row:first-child { border-top: 1px solid var(--line); }
+
+.tl-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--ink);
+  flex-shrink: 0;
+  min-width: 44px;
+}
+
+.tl-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+  margin-bottom: 1px;
+}
+
+.tl-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.tl-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  min-width: 56px;
+  text-align: right;
+}
+
+.venue-map {
+  margin: 28px 0;
+  border-radius: 2px;
+  overflow: hidden;
+  height: 240px;
+  border: 1px solid var(--line);
+}
+
+.venue-map iframe {
+  width: 100%; height: 100%; border: 0;
+}
+
+.venue-name-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.88rem;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  margin: 16px 0 36px;
+  font-weight: 300;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.rsvp-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+  letter-spacing: 0.04em;
+}
+
+.rsvp-input:focus { border-color: var(--gold); }
+.rsvp-input::placeholder { color: var(--soft); }
+
+.rsvp-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--gold);
+  color: var(--white);
+  border: none;
+  border-radius: 2px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.28em;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.rsvp-btn:hover { background: #8a7458; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: var(--ink);
+  padding: 64px 24px 56px;
+  text-align: center;
+}
+
+.footer-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 13vw, 88px);
+  color: var(--white);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.footer-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── CINEMATIC KEYFRAMES ── */
+
+/* Hero 背景缓慢推拉 */
+@keyframes kenBurns {
+  from { transform: scale(1);    }
+  to   { transform: scale(1.08); }
+}
+
+/* Eyebrow 字距从窄撑开 */
+@keyframes heroEyebrow {
+  from { opacity: 0; letter-spacing: 0.08em; }
+  to   { opacity: 1; letter-spacing: 0.45em; }
+}
+
+/* 主标题从下淡入 */
+@keyframes heroTitle {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* 日期行从下向上遮罩揭幕 */
+@keyframes heroDate {
+  from { clip-path: inset(0 0 100% 0); opacity: 0; }
+  to   { clip-path: inset(0 0 0%   0); opacity: 1; }
+}
+
+/* ── 全幅照片视差（仅鼠标设备，iOS 不支持 fixed attachment）── */
+@media (hover: hover) {
+  .full-photo  { background-attachment: fixed; }
+  .q2-photo    { background-attachment: fixed; }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 420px) {
+  .hero-script { font-size: 52px; }
+  .cd-item { padding: 0 14px; }
+  .collage-photos { height: 340px; }
+  .portraits { gap: 14px; }
+  .film-holes { width: 28px; }
+}
+
+@media (min-width: 640px) {
+  .full-photo { aspect-ratio: 16/9; }
+  .q2-photo   { aspect-ratio: 16/9; }
+}

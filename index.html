@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castiel & Nina — 婚礼邀请</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+SC:wght@300;400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lang-zh">
+
+<!-- ══ 开场遮罩 ══ -->
+<div id="entry-overlay">
+  <div class="entry-inner">
+    <p class="entry-sub">Castiel 张闫俊吉  ·  Nina 张竹青</p>
+    <h1 class="entry-script">Forever Starts Here</h1>
+    <p class="entry-date">2026 · 05 · 03 · 10 AM</p>
+    <div class="entry-btn-wrap">
+      <button class="entry-btn" id="entryBtn">Open our story</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 语言切换 ══ -->
+<div id="lang-sw">
+  <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+  <span class="lang-pipe">|</span>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- ══════════════════════════════════
+     1. HERO
+     背景图：将婚纱照放入 images/ 文件夹，
+     命名为 hero.jpg，即可自动显示为背景
+══════════════════════════════════════ -->
+<div id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-lang="zh">终于 · 我们 · 结婚啦</p>
+    <p class="hero-eyebrow" data-lang="en">Finally · The Wedding Day</p>
+    <h1 class="hero-script">We got Married</h1>
+    <p class="hero-date-line">2026 · 05 · 03 · 10 AM</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     2. 名字 + WEDDING
+══════════════════════════════════════ -->
+<div id="intro">
+  <div class="intro-names">
+    <div class="intro-person">
+      <p class="intro-name-en">Castiel</p>
+      <p class="intro-name-zh">张闫俊吉</p>
+    </div>
+    <div class="intro-slash">/</div>
+    <div class="intro-person">
+      <p class="intro-name-en">Nina</p>
+      <p class="intro-name-zh">张竹青</p>
+    </div>
+  </div>
+
+  <div class="heart-mark">♥</div>
+
+  <h2 class="display-title">WEDDING</h2>
+  <p class="subtitle-ch" data-lang="zh">我们的「婚礼邀请」</p>
+  <p class="subtitle-ch" data-lang="en">Our Wedding Invitation</p>
+</div>
+
+<!-- ══════════════════════════════════
+     3. 全幅照片 + 引言
+     照片命名：images/photo-main.jpg
+══════════════════════════════════════ -->
+<div class="full-photo-block">
+  <div class="full-photo" id="photoMain"></div>
+  <p class="photo-caption-en">
+    As the clouds and mist dissipate, I love you and everyone knows it
+  </p>
+</div>
+
+<!-- ══════════════════════════════════
+     4. 邀请函正文
+══════════════════════════════════════ -->
+<div id="invite-text">
+  <div class="invite-body reveal">
+    <p data-lang="zh">
+      这是一封心意满满的婚礼邀请函<br>
+      收到这封邀请函的你们<br>
+      都是我们人生中最重要的部分<br>
+      诚挚邀请您携家人参加我们的婚礼<br>
+      见证我们的爱情<br><br>
+      感谢您一直以来的支持与关爱<br>
+      我们携手期待着您的到来
+    </p>
+    <p data-lang="en" class="invite-en">
+      To Our Family And Friends,<br>
+      Thank You For Celebrating Our Special Day,<br>
+      Supporting Us And Sharing Our Love.
+    </p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     5. MY LOVER
+     照片：images/portrait-nina.jpg
+            images/portrait-castiel.jpg
+══════════════════════════════════════ -->
+<div id="lovers">
+  <h2 class="display-title">MY LOVER</h2>
+  <p class="lovers-tagline" data-lang="zh">两颗心，此刻相遇，此后一生</p>
+  <p class="lovers-tagline" data-lang="en">Two hearts · one moment · a lifetime</p>
+
+  <div class="portraits reveal">
+    <div class="portrait">
+      <div class="portrait-img" id="portraitNina">
+        <div class="portrait-ph"><span data-lang="zh">张竹青 Nina</span><span data-lang="en">Nina</span></div>
+      </div>
+      <div class="portrait-bar"></div>
+      <p class="portrait-name" data-lang="zh">Nina · 张竹青 </p>
+      <p class="portrait-name" data-lang="en">Nina</p>
+    </div>
+  <div class="heart-mark">♥</div>
+    <div class="portrait">
+      <div class="portrait-img" id="portraitCastiel">
+        <div class="portrait-ph"><span data-lang="zh">张闫俊吉 Castiel</span><span data-lang="en">Castiel</span></div>
+      </div>
+      <div class="portrait-bar"></div>
+      <p class="portrait-name" data-lang="zh">Castiel · 张闫俊吉</p>
+      <p class="portrait-name" data-lang="en">Castiel</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     6. 爱情诗句
+══════════════════════════════════════ -->
+<div id="poem">
+  <div class="poem-block reveal">
+    <span class="poem-quote-open">"</span>
+    <p class="poem-zh" data-lang="zh">
+      我的心<br>
+      如身在旷野的小鸟<br>
+      已经从你的眼睛里找到了<br>
+      自己的天空
+    </p>
+    <p class="poem-en" data-lang="en">
+      My heart, the bird of the wilderness,<br>
+      has found its sky in your eye.
+    </p>
+    <span class="poem-quote-close">"</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     7. 胶片照片条
+     照片：放入 images/films/ 文件夹，命名为 1.jpg 2.jpg 3.jpg …
+            支持 .jpg 和 .png，自动加载全部
+══════════════════════════════════════ -->
+<div id="film-strip">
+  <div class="film-frame">
+    <div class="film-holes"></div>
+    <div class="film-screen" id="filmScreen">
+      <div class="film-slide" id="filmSlideA"></div>
+      <div class="film-slide" id="filmSlideB"></div>
+      <div class="film-empty" id="filmEmpty">
+        <p>将照片放入 images/films/ 文件夹<br>命名为 1.jpg, 2.jpg …</p>
+      </div>
+    </div>
+    <div class="film-holes"></div>
+  </div>
+  <div class="film-label-row">
+    <span>KODAK 400</span>
+    <span class="film-counter" id="filmCounter"></span>
+    <span>KODAK 400</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     8. 倒计时
+     背景：images/countdown-bg.jpg
+══════════════════════════════════════ -->
+<div id="countdown-section">
+  <div class="cd-bg" id="countdownBg"></div>
+  <div class="cd-overlay"></div>
+  <div class="cd-grid">
+    <div class="cd-item">
+      <span class="cd-num" id="cd-days">--</span>
+      <span class="cd-lbl">
+        <span data-lang="zh">天</span>
+        <span data-lang="en">Days</span>
+      </span>
+    </div>
+    <div class="cd-item">
+      <span class="cd-num" id="cd-hours">--</span>
+      <span class="cd-lbl">
+        <span data-lang="zh">时</span>
+        <span data-lang="en">Hours</span>
+      </span>
+    </div>
+    <div class="cd-item">
+      <span class="cd-num" id="cd-mins">--</span>
+      <span class="cd-lbl">
+        <span data-lang="zh">分</span>
+        <span data-lang="en">Mins</span>
+      </span>
+    </div>
+    <div class="cd-item">
+      <span class="cd-num" id="cd-secs">--</span>
+      <span class="cd-lbl">
+        <span data-lang="zh">秒</span>
+        <span data-lang="en">Secs</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     9. 情话
+══════════════════════════════════════ -->
+<div id="quote1">
+  <p class="quote-main" data-lang="zh">
+    也许这世界上美好的事情很多<br>
+    但我心底最美好的人，只有你一个
+  </p>
+  <p class="quote-main quote-en" data-lang="en">
+    Perhaps there are many beautiful things in this world,<br>
+    but the most beautiful person in my heart is only you.
+  </p>
+</div>
+
+<!-- ══════════════════════════════════
+     10. 双照片 + I LOVE YOU
+     照片：images/collage-a.jpg  （左上）
+            images/collage-b.jpg  （右下）
+══════════════════════════════════════ -->
+<div id="collage">
+  <div class="collage-inner reveal">
+    <div class="collage-photos">
+      <div class="col-photo col-a" id="colA"><div class="col-ph"></div></div>
+      <div class="col-photo col-b" id="colB"><div class="col-ph"></div></div>
+    </div>
+    <div class="collage-text">
+      <h2 class="display-title">I LOVE YOU</h2>
+      <span class="slash-thin">/</span>
+      <p class="collage-quote" data-lang="zh">
+        希望春风能对你温柔点<br>
+        拂去烦躁，满目皆是柔情
+      </p>
+      <p class="collage-quote" data-lang="en">
+        May the spring breeze be gentle to you,<br>
+        sweeping away worries, filling your eyes with tenderness.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ══════════════════════════════════
+     14. 情话 + 全幅照片
+     照片：images/quote-photo.jpg
+══════════════════════════════════════ -->
+<div id="quote2">
+  <div class="full-photo q2-photo" id="quotePhoto"><div class="q2-ph"></div></div>
+  <div class="quote2-text">
+    <span class="slash-deco">/</span>
+    <p data-lang="zh">
+      一次又一次将私有浪漫公之于众<br>
+      是一次又一次觉得拥有你是值得炫耀的事
+    </p>
+    <p class="invite-en" data-lang="en">
+      Time after time, making private romance public—<br>
+      time after time, feeling so proud to have you.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     ABOUT WEDDING
+══════════════════════════════════════ -->
+<div id="about-wedding">
+  <div class="aw-header">
+    <h2 class="aw-main-title">About Wedding</h2>
+    <p class="aw-main-sub">
+      <span data-lang="zh">/ 婚礼安排</span>
+      <span data-lang="en">/ Wedding Details</span>
+    </p>
+  </div>
+
+  <!-- 时间 -->
+  <div class="aw-block aw-block-wide">
+    <p class="aw-block-label"><em>Time</em> / 时间</p>
+    <div class="aw-rule"></div>
+    <div class="calendar-photo-wrap reveal">
+      <div class="calendar-photo" id="saveDate">
+        <div class="cal-ph"></div>
+        <div class="calendar-overlay">
+          <div class="cal-date-info">
+            <p class="cal-weekday">2026年5月3日 星期日 · 上午10:00</p>
+            <p class="cal-weekday cal-weekday-en">Sunday, 3rd May 2026 · 10:00 AM</p>
+          </div>
+          <div class="cal-mini">
+            <div class="cal-header-row">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thur</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="cal-row"><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span class="cal-today">3</span></div>
+            <div class="cal-row"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+            <div class="cal-row"><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span></div>
+            <div class="cal-row"><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span></div>
+            <div class="cal-row"><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 流程 -->
+  <div class="aw-block aw-block-wide">
+    <p class="aw-block-label"><em>Timeline</em> / 流程</p>
+    <div class="aw-rule"></div>
+    <div class="aw-timeline reveal">
+      <div class="tl-row">
+        <span class="tl-time">10:00</span>
+        <span class="tl-dots"></span>
+        <span class="tl-en">Guest Arrival &amp; Photography</span>
+        <span class="tl-zh">宾客抵达 · 拍照</span>
+      </div>
+      <div class="tl-row">
+        <span class="tl-time">10:30</span>
+        <span class="tl-dots"></span>
+        <span class="tl-en">Wedding Ceremony</span>
+        <span class="tl-zh">婚礼仪式</span>
+      </div>
+      <div class="tl-row">
+        <span class="tl-time">11:30</span>
+        <span class="tl-dots"></span>
+        <span class="tl-en">Photography Session</span>
+        <span class="tl-zh">婚礼照片拍摄</span>
+      </div>
+      <div class="tl-row">
+        <span class="tl-time">12:00</span>
+        <span class="tl-dots"></span>
+        <span class="tl-en">Celebration Concludes · Free to Leave</span>
+        <span class="tl-zh">婚礼结束 · 自由离场</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 地点 -->
+  <div class="aw-block aw-block-wide">
+    <p class="aw-block-label"><em>Address</em> / 地点</p>
+    <div class="aw-rule"></div>
+    <div class="venue-map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3314.5!2d151.2399!3d-33.9881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12b1d9e0000001%3A0x1234567890abcdef!2s50%20Pine%20Ave%2C%20Little%20Bay%20NSW%202036!5e0!3m2!1sen!2sau!4v1"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p class="venue-name-text">Coast Chapel · 50 Pine Ave, Little Bay NSW 2036</p>
+  </div>
+
+  <!-- 着装建议 -->
+  <div class="aw-block aw-block-wide">
+    <p class="aw-block-label"><em>Dresscode</em> / 着装建议</p>
+    <div class="aw-rule"></div>
+    <div class="dress-body reveal">
+      <p data-lang="zh">
+        悉尼五月是宜人的秋季<br>
+        白天约 18–20°C，早晨及午后渐凉至 10°C 左右<br>
+        建议穿着正式或半正式礼服<br>
+        并准备一件薄外套或披肩以备不时之需<br>
+        欢迎您身着以下色系出席
+      </p>
+      <p class="dress-body-en" data-lang="en">
+        Sydney in May is a beautiful autumn — days reach around 18–20°C,<br>
+        while mornings and evenings cool to about 10°C.<br>
+        Smart formal or semi-formal attire is recommended.<br>
+        A light jacket, blazer, or wrap is advised for the cooler hours.<br>
+        We hope to see you in the palette below.
+      </p>
+      <div class="dress-swatches">
+        <span class="swatch" style="background:#2A2520"></span>
+        <span class="swatch" style="background:#F5EFE8"></span>
+        <span class="swatch" style="background:#EAD8B8"></span>
+        <span class="swatch" style="background:#D4B896"></span>
+        <span class="swatch" style="background:#C9A47C"></span>
+        <span class="swatch" style="background:#C4A8A0"></span>
+        <span class="swatch" style="background:#B89078"></span>
+        <span class="swatch" style="background:#D4B0A0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 小贴士 -->
+  <div class="aw-block aw-block-wide">
+    <p class="aw-block-label"><em>Tips</em> / 贴士</p>
+    <div class="aw-rule"></div>
+    <div class="tips-body reveal">
+      <p data-lang="zh">
+        如果您身在异乡或行程繁忙无法亲临现场<br>
+        没有关系，您的祝福我们已然收到<br>
+        祝您万事顺遂，一切安好<br><br>
+        如果您能来<br>
+        请带着满满的好心情<br>
+        我们在 Coast Chapel 等您
+      </p>
+      <p class="tips-body-en" data-lang="en">
+        If distance or a busy schedule keeps you away,<br>
+        know that your warm wishes mean the world to us.<br>
+        Wishing you all the best wherever you are.<br><br>
+        But if you can make it —<br>
+        bring your warmest wishes and brightest smile.<br>
+        We cannot wait to see you at Coast Chapel.
+      </p>
+    </div>
+    <div class="tips-photos reveal">
+      <div class="tips-col-left">
+        <div class="tips-photo" id="tipsPhotoA"></div>
+      </div>
+      <div class="tips-col-right">
+        <div class="tips-photo" id="tipsPhotoB"></div>
+        <div class="tips-photo" id="tipsPhotoC"></div>
+        <div class="tips-photo" id="tipsPhotoD"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p class="footer-script">Love Never Fails</p>
+  <p class="footer-sub">Castiel 张闫俊吉 &amp; Nina 张竹青 · 2026</p>
+  <p class="footer-sub" style="margin-top:4px; opacity:.5;">Coast Chapel · Little Bay · Sydney</p>
+</footer>
+
+<script>
+/* ════════════════════════════
+   照片自动加载
+   ─────────────────────────────
+   把图片放入 images/ 文件夹，按以下命名即可自动显示，无需改代码：
+     hero.jpg/png         → 首屏大图
+     photo-main.jpg/png   → 第3节全幅照片
+     nina.jpg/png         → 竹青个人照
+     castiel.jpg/png      → 俊吉个人照
+     countdown.jpg/png    → 倒计时背景
+     collage-a.jpg/png    → 拼贴照片A
+     collage-b.jpg/png    → 拼贴照片B
+     collage-c.jpg/png    → 拼贴照片C
+     savedate.jpg/png     → SAVE THE DATE 背景
+     quote.jpg/png        → 结尾情话照片
+════════════════════════════ */
+const EXTS = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'webp'];
+function variants(base) {
+  return EXTS.map(e => `${base}.${e}`);
+}
+const PHOTO_MAP = {
+  heroBg:          variants('hero'),
+  photoMain:       [...variants('photo-main'), ...variants('main')],
+  portraitNina:    [...variants('nina'), ...variants('portrait-nina')],
+  portraitCastiel: [...variants('castiel'), ...variants('portrait-castiel')],
+  countdownBg:     [...variants('countdown'), ...variants('countdown-bg')],
+  colA:            [...variants('collage-a'), ...variants('collage1')],
+  colB:            [...variants('collage-b'), ...variants('collage2')],
+  saveDate:        [...variants('savedate'), ...variants('save-date')],
+  quotePhoto:      [...variants('quote'), ...variants('quote-photo')],
+  tipsPhotoA:      variants('tips-a'),
+  tipsPhotoB:      variants('tips-b'),
+  tipsPhotoC:      variants('tips-c'),
+  tipsPhotoD:      variants('tips-d'),
+};
+
+function tryImg(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload  = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+}
+
+async function autoApply(id, candidates) {
+  for (const filename of candidates) {
+    if (await tryImg(`images/${filename}`)) {
+      const el = document.getElementById(id);
+      if (el) el.style.backgroundImage = `url('images/${filename}')`;
+      break;
+    }
+  }
+}
+
+Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates));
+
+/* ════════════════════════════
+   胶片轮播 — 自动加载 images/films/
+   文件命名：1.jpg, 2.jpg … 支持 .jpg / .png
+   双缓冲设计：只有 2 个固定 div 交替切换，不创建/删除 DOM，流畅无卡顿
+════════════════════════════ */
+(function initFilmStrip() {
+  const EXTS     = ['jpg', 'png', 'jpeg'];
+  const INTERVAL = 2000;
+
+  const counter  = document.getElementById('filmCounter');
+  const empty    = document.getElementById('filmEmpty');
+  const slides   = [
+    document.getElementById('filmSlideA'),
+    document.getElementById('filmSlideB'),
+  ];
+
+  const urls   = [];
+  let current  = 0;   // index into urls[]
+  let active   = 0;   // which slide div is currently showing (0 or 1)
+
+  /* ── 探测文件是否存在 ── */
+  function tryLoad(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload  = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src;
+    });
+  }
+
+  async function probe(n) {
+    for (const ext of EXTS) {
+      if (await tryLoad(`images/films/${n}.${ext}`)) {
+        urls.push(`images/films/${n}.${ext}`);
+        probe(n + 1);
+        return;
+      }
+    }
+    // 所有扩展名都失败 → 探测结束
+    if (urls.length > 0) {
+      empty.style.display = 'none';
+      showSlide(0);
+      if (urls.length > 1) setInterval(next, INTERVAL);
+    }
+  }
+
+  /* ── 显示指定帧（双缓冲切换） ── */
+  function showSlide(idx) {
+    const nextActive = 1 - active;
+    const incoming   = slides[nextActive];
+    const outgoing   = slides[active];
+
+    // 准备新图
+    incoming.style.backgroundImage = `url('${urls[idx]}')`;
+
+    // 重置动画 class（先移除再强制 reflow 再添加）
+    incoming.className = 'film-slide';
+    outgoing.className = 'film-slide leaving';
+    incoming.offsetWidth; // 强制 reflow，让动画重新触发
+    incoming.className = 'film-slide entering';
+
+    counter.textContent = `${idx + 1} / ${urls.length}`;
+    active = nextActive;
+  }
+
+  function next() {
+    current = (current + 1) % urls.length;
+    showSlide(current);
+  }
+
+  probe(1);
+}());
+
+/* ════════════════════════════
+   BGM — 点击开场按钮后自动循环播放
+   把歌曲放入 bgm/ 文件夹，修改下方文件名即可
+════════════════════════════ */
+(function initBgm() {
+  const BGM_FILE = "第幾個100天.flac";
+
+  const audio = new Audio(`bgm/${BGM_FILE}`);
+  audio.loop  = true;
+
+  // 开场遮罩显示时锁定页面滚动
+  document.body.style.overflow = 'hidden';
+
+  const overlay  = document.getElementById('entry-overlay');
+  const entryBtn = document.getElementById('entryBtn');
+  if (overlay && entryBtn) {
+    entryBtn.addEventListener('click', () => {
+      window.scrollTo(0, 0);
+      document.body.style.overflow = '';
+      overlay.classList.add('hide');
+      setTimeout(() => overlay.remove(), 900);
+      audio.play().catch(() => {});
+    });
+  }
+}());
+
+/* ════════════════════════════
+   语言切换
+════════════════════════════ */
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  localStorage.setItem('wedding-lang', lang);
+}
+const savedLang = localStorage.getItem('wedding-lang') || 'zh';
+setLang(savedLang);
+
+/* ════════════════════════════
+   倒计时
+════════════════════════════ */
+function updateCountdown() {
+  const wedding = new Date('2026-05-03T11:00:00+10:00').getTime();
+  const diff = wedding - Date.now();
+  if (diff <= 0) {
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => {
+      document.getElementById(id).textContent = '🎊';
+    });
+    return;
+  }
+  document.getElementById('cd-days').textContent  = String(Math.floor(diff / 86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ════════════════════════════
+   滚动显现动画
+════════════════════════════ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
