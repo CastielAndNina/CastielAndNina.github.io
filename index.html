@@ -414,7 +414,7 @@
         If distance or a busy schedule keeps you away,<br>
         know that your warm wishes mean the world to us.<br>
         Wishing you all the best wherever you are.<br><br>
-        But if you can make it —<r>
+        But if you can make it —<br>
         bring your warmest wishes and brightest smile.<br>
         We cannot wait to see you at Coast Chapel.
       </p>
@@ -507,6 +507,9 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
   let current  = 0;   // index into urls[]
   let active   = 0;   // which slide div is currently showing (0 or 1)
 
+  // 先隐藏占位符，探测结束无图才显示回来
+  empty.style.display = 'none';
+
   /* ── 探测文件是否存在 ── */
   function tryLoad(src) {
     return new Promise(resolve => {
@@ -527,9 +530,10 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
     }
     // 所有扩展名都失败 → 探测结束
     if (urls.length > 0) {
-      empty.style.display = 'none';
       showSlide(0);
       if (urls.length > 1) setInterval(next, INTERVAL);
+    } else {
+      empty.style.display = 'flex';
     }
   }
 
