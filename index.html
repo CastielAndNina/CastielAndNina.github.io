@@ -41,7 +41,7 @@
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <p class="hero-eyebrow" data-lang="zh">终于 · 我们 · 要结婚啦</p>
-    <p class="hero-eyebrow" data-lang="en">Finally · The Wedding Day</p>
+    <p class="hero-eyebrow" data-lang="en">Finally · We're Getting Married</p>
     <h1 class="hero-script">We're Getting Married!</h1>
     <p class="hero-date-line">2026 · 05 · 03 · 10 AM</p>
   </div>
@@ -110,7 +110,6 @@
             images/portrait-castiel.jpg
 ══════════════════════════════════════ -->
 <div id="lovers">
-  <h2 class="display-title">MY LOVER</h2>
   <p class="lovers-tagline" data-lang="zh">两颗心，此刻相遇，此后一生</p>
   <p class="lovers-tagline" data-lang="en">Two hearts · one moment · a lifetime</p>
 
@@ -142,14 +141,16 @@
   <div class="poem-block reveal">
     <span class="poem-quote-open">"</span>
     <p class="poem-zh" data-lang="zh">
-      我的心<br>
-      如身在旷野的小鸟<br>
-      已经从你的眼睛里找到了<br>
-      自己的天空
+      冰川融化<br>
+      海平面上升<br>
+      世界在这一秒飞转<br>
+      而你我却在这一秒依然相爱
     </p>
     <p class="poem-en" data-lang="en">
-      My heart, the bird of the wilderness,<br>
-      has found its sky in your eye.
+      Glaciers melt, sea levels rise,<br>
+      the world spins in this very second —<br>
+      and yet, in this very second,<br>
+      we are still in love.
     </p>
     <span class="poem-quote-close">"</span>
   </div>
@@ -223,12 +224,12 @@
 ══════════════════════════════════════ -->
 <div id="quote1">
   <p class="quote-main" data-lang="zh">
-    也许这世界上美好的事情很多<br>
-    但我心底最美好的人，只有你一个
+    你的出现像一缕光照进我的生活<br>
+    让我看到所有的绚烂和美好
   </p>
   <p class="quote-main quote-en" data-lang="en">
-    Perhaps there are many beautiful things in this world,<br>
-    but the most beautiful person in my heart is only you.
+    Your presence shone into my life like a ray of light,<br>
+    and showed me all the brilliance and beauty in the world.
   </p>
 </div>
 
@@ -244,15 +245,15 @@
       <div class="col-photo col-b" id="colB"><div class="col-ph"></div></div>
     </div>
     <div class="collage-text">
-      <h2 class="display-title">I LOVE YOU</h2>
+      <h2 class="display-title">LOVE IS THE ONLY WORD</h2>
       <span class="slash-thin">/</span>
       <p class="collage-quote" data-lang="zh">
-        希望春风能对你温柔点<br>
-        拂去烦躁，满目皆是柔情
+        世界上有5000朵和你一模一样的花<br>
+        但只有你是我独一无二的玫瑰
       </p>
       <p class="collage-quote" data-lang="en">
-        May the spring breeze be gentle to you,<br>
-        sweeping away worries, filling your eyes with tenderness.
+        There are five thousand roses in the world that look just like you,<br>
+        but only you are my one and only rose.
       </p>
     </div>
   </div>
@@ -413,20 +414,13 @@
         If distance or a busy schedule keeps you away,<br>
         know that your warm wishes mean the world to us.<br>
         Wishing you all the best wherever you are.<br><br>
-        But if you can make it —<br>
+        But if you can make it —<r>
         bring your warmest wishes and brightest smile.<br>
         We cannot wait to see you at Coast Chapel.
       </p>
     </div>
     <div class="tips-photos reveal">
-      <div class="tips-col-left">
-        <div class="tips-photo" id="tipsPhotoA"></div>
-      </div>
-      <div class="tips-col-right">
-        <div class="tips-photo" id="tipsPhotoB"></div>
-        <div class="tips-photo" id="tipsPhotoC"></div>
-        <div class="tips-photo" id="tipsPhotoD"></div>
-      </div>
+      <div class="tips-photo" id="tipsPhotoA"></div>
     </div>
   </div>
 
@@ -470,9 +464,6 @@ const PHOTO_MAP = {
   saveDate:        [...variants('savedate'), ...variants('save-date')],
   quotePhoto:      [...variants('quote'), ...variants('quote-photo')],
   tipsPhotoA:      variants('tips-a'),
-  tipsPhotoB:      variants('tips-b'),
-  tipsPhotoC:      variants('tips-c'),
-  tipsPhotoD:      variants('tips-d'),
 };
 
 function tryImg(src) {

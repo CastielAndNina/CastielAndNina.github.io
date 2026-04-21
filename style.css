@@ -31,7 +31,7 @@
   background: #1e1b18 center/cover no-repeat;
   background-image: url('images/hero.jpg');
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   text-align: center;
   transition: opacity 0.8s ease;
@@ -53,7 +53,7 @@
 .entry-inner {
   position: relative;
   z-index: 1;
-  padding: 40px 24px;
+  padding: 0 24px 8vh;
   animation: fadeUp 1s 0.3s both;
 }
 
@@ -161,7 +161,7 @@ body.lang-zh [data-lang="en"] { display: none; }
   min-height: 580px;
   overflow: hidden;
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: center;
 }
 
@@ -189,7 +189,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 .hero-content {
   position: relative; z-index: 1;
   text-align: center;
-  padding: 28vh 24px 0;
+  padding: 0 24px 8vh;
   width: 100%;
 }
 
@@ -360,8 +360,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 .invite-en {
   font-family: 'Cormorant Garamond', serif !important;
   font-style: italic;
-  color: var(--muted) !important;
-  font-size: clamp(13px, 2.2vw, 15px) !important;
+  color: var(--ink) !important;
+  font-size: clamp(16px, 2.6vw, 19px) !important;
   line-height: 2 !important;
   margin-top: 24px;
 }
@@ -459,8 +459,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 .poem-en {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 0.9rem;
-  color: var(--muted);
+  font-size: 1.15rem;
+  color: var(--ink);
   line-height: 1.9;
   margin-bottom: 16px;
 }
@@ -498,6 +498,9 @@ body.lang-zh [data-lang="en"] { display: none; }
 .film-frame {
   display: flex;
   align-items: stretch;
+  justify-content: center;
+  max-width: 860px;
+  margin: 0 auto;
 }
 
 /* Film sprocket holes — SVG rounded-rect perforations */
@@ -512,7 +515,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 /* Single film screen */
 .film-screen {
   flex: 1;
-  aspect-ratio: 16/10;
+  aspect-ratio: 3/4;
+  max-width: 760px;
   position: relative;
   overflow: hidden;
   background: #1e1b18;
@@ -689,7 +693,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 .quote-en {
   font-family: 'Cormorant Garamond', serif !important;
   font-style: italic;
-  color: var(--muted) !important;
+  color: var(--ink) !important;
+  font-size: clamp(17px, 3.1vw, 21px) !important;
 }
 
 /* ══════════════════════════════
@@ -765,7 +770,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 
 /* calendar widget — used inside About Wedding → Time */
 .calendar-photo-wrap {
-  max-width: 500px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
@@ -799,7 +804,7 @@ body.lang-zh [data-lang="en"] { display: none; }
   background: rgba(255,255,255,0.1);
   border: 1px solid rgba(255,255,255,0.15);
   border-radius: 3px;
-  padding: 16px 20px;
+  padding: 22px 28px;
   width: 90%;
 }
 
@@ -808,17 +813,17 @@ body.lang-zh [data-lang="en"] { display: none; }
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: rgba(255,255,255,0.65);
-  margin-bottom: 6px;
-  gap: 2px;
+  margin-bottom: 8px;
+  gap: 4px;
 }
 
 .cal-header-row {
   color: rgba(255,255,255,0.4);
   border-bottom: 1px solid rgba(255,255,255,0.15);
-  padding-bottom: 7px;
-  margin-bottom: 10px;
+  padding-bottom: 9px;
+  margin-bottom: 13px;
 }
 
 .cal-today {
@@ -826,7 +831,7 @@ body.lang-zh [data-lang="en"] { display: none; }
   border-radius: 50%;
   color: white;
   font-weight: 600;
-  width: 26px; height: 26px;
+  width: 32px; height: 32px;
   display: flex; align-items: center; justify-content: center;
   margin: auto;
 }
@@ -837,7 +842,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 
 .cal-weekday {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
   letter-spacing: 0.08em;
   color: rgba(255,255,255,0.85);
   line-height: 1.8;
@@ -849,7 +854,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 
 .cal-lunar {
   font-family: 'Noto Serif SC', serif;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: rgba(255,255,255,0.5);
   margin-top: 5px;
 }
@@ -870,8 +875,9 @@ body.lang-zh [data-lang="en"] { display: none; }
 .dress-body-en {
   font-family: 'Cormorant Garamond', serif !important;
   font-style: italic;
-  color: var(--muted) !important;
+  color: var(--ink) !important;
   line-height: 2 !important;
+  font-size: clamp(16px, 2.6vw, 19px) !important;
 }
 
 .dress-swatches {
@@ -909,42 +915,20 @@ body.lang-zh [data-lang="en"] { display: none; }
 .tips-body-en {
   font-family: 'Cormorant Garamond', serif !important;
   font-style: italic;
-  color: var(--muted) !important;
+  color: var(--ink) !important;
   line-height: 2 !important;
+  font-size: clamp(16px, 2.6vw, 19px) !important;
 }
 
 .tips-photos {
-  display: flex;
-  gap: 5px;
   max-width: 900px;
   margin: 0 auto;
-  align-items: stretch;
-}
-
-.tips-col-left {
-  flex: 1;
-}
-
-.tips-col-right {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
 }
 
 .tips-photo {
-  background: #c8c2bc center/cover no-repeat;
-}
-
-.tips-col-left .tips-photo {
-  height: 100%;
-  background-position: 70% center;
-}
-
-.tips-col-right .tips-photo {
   width: 100%;
-  aspect-ratio: 4/3;
-  flex-shrink: 0;
+  aspect-ratio: 16/9;
+  background: #c8c2bc center/cover no-repeat;
 }
 
 /* ══════════════════════════════
@@ -1249,4 +1233,37 @@ footer {
 @media (min-width: 640px) {
   .full-photo { aspect-ratio: 16/9; }
   .q2-photo   { aspect-ratio: 16/9; }
+}
+
+/* ══ 横屏时调整竖版照片的显示区段 + 文字位置 ══ */
+@media (orientation: landscape) {
+  #entry-overlay {
+    background-position: center 60%;
+  }
+  .entry-inner {
+    padding: 0 24px 4vh;
+  }
+  #heroBg {
+    background-position: center 60%;
+  }
+  .hero-content {
+    padding: 0 24px 4vh;
+  }
+}
+
+/* ══ EN language font-size overrides for shared classes ══ */
+body.lang-en .hero-eyebrow[data-lang="en"] {
+  font-size: 0.95rem;
+}
+body.lang-en .subtitle-ch[data-lang="en"] {
+  font-size: 1.05rem;
+}
+body.lang-en .lovers-tagline[data-lang="en"] {
+  font-size: clamp(17px, 2.8vw, 21px);
+}
+body.lang-en .collage-quote[data-lang="en"] {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink);
 }
