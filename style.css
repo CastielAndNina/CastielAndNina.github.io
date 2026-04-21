@@ -83,6 +83,32 @@
   margin-bottom: 52px;
 }
 
+.entry-loading {
+  margin: 24px 0 20px;
+}
+
+.entry-loading-track {
+  width: 180px;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+  margin: 0 auto 10px;
+  position: relative;
+}
+
+.entry-loading-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.entry-loading-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.35);
+}
+
 .entry-btn-wrap {
   margin-bottom: 20px;
 }

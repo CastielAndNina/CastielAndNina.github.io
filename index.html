@@ -18,7 +18,13 @@
     <p class="entry-sub">Castiel 张闫俊吉  ·  Nina 张竹青</p>
     <h1 class="entry-script">Forever Starts Here</h1>
     <p class="entry-date">2026 · 05 · 03 · 10 AM</p>
-    <div class="entry-btn-wrap">
+    <div class="entry-loading" id="entryLoading">
+      <div class="entry-loading-track">
+        <div class="entry-loading-bar" id="entryLoadingBar"></div>
+      </div>
+      <p class="entry-loading-text" id="entryLoadingText">Loading…</p>
+    </div>
+    <div class="entry-btn-wrap" id="entryBtnWrap" style="display:none">
       <button class="entry-btn" id="entryBtn">Open our story</button>
     </div>
   </div>
@@ -487,6 +493,47 @@ async function autoApply(id, candidates) {
 Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates));
 
 /* ════════════════════════════
+   全局预加载 — 所有图片加载完毕后才开放入场按钮
+════════════════════════════ */
+(function initPreloader() {
+  const FILM_COUNT = 18;
+  const mainImages = Object.values(PHOTO_MAP).map(arr => `images/${arr[0]}`);
+  const filmImages = Array.from({ length: FILM_COUNT }, (_, i) => `images/films/${i + 1}.jpg`);
+  const all = [...mainImages, ...filmImages];
+
+  const bar      = document.getElementById('entryLoadingBar');
+  const text     = document.getElementById('entryLoadingText');
+  const loading  = document.getElementById('entryLoading');
+  const btnWrap  = document.getElementById('entryBtnWrap');
+
+  let done = 0;
+  const total = all.length;
+
+  function onLoad() {
+    done++;
+    const pct = Math.round((done / total) * 100);
+    bar.style.width = pct + '%';
+    text.textContent = pct + ' %';
+    if (done === total) {
+      setTimeout(() => {
+        loading.style.opacity = '0';
+        loading.style.transition = 'opacity 0.4s';
+        setTimeout(() => {
+          loading.style.display = 'none';
+          btnWrap.style.display = 'block';
+        }, 400);
+      }, 200);
+    }
+  }
+
+  all.forEach(src => {
+    const img = new Image();
+    img.onload = img.onerror = onLoad;
+    img.src = src;
+  });
+}());
+
+/* ════════════════════════════
    胶片轮播 — 自动加载 images/films/
    文件命名：1.jpg, 2.jpg … 支持 .jpg / .png
    双缓冲设计：只有 2 个固定 div 交替切换，不创建/删除 DOM，流畅无卡顿
@@ -507,16 +554,6 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
   let current = 0;
   let active  = 0;
 
-  // 并行预加载所有胶片图片
-  let loaded = 0;
-  urls.forEach(src => {
-    const img = new Image();
-    img.onload = img.onerror = () => {
-      loaded++;
-      if (loaded === urls.length) console.log('[film] all preloaded');
-    };
-    img.src = src;
-  });
 
   empty.style.display = 'none';
   showSlide(0);
