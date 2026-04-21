@@ -541,20 +541,16 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
     }
   }
 
-  /* ── 显示指定帧（双缓冲切换） ── */
+  /* ── 显示指定帧（transition 淡入淡出） ── */
   function showSlide(idx) {
     const nextActive = 1 - active;
     const incoming   = slides[nextActive];
     const outgoing   = slides[active];
 
-    // 准备新图
     incoming.style.backgroundImage = `url('${urls[idx]}')`;
-
-    // 重置动画 class（先移除再强制 reflow 再添加）
-    incoming.className = 'film-slide';
-    outgoing.className = 'film-slide leaving';
-    incoming.offsetWidth; // 强制 reflow，让动画重新触发
-    incoming.className = 'film-slide entering';
+    incoming.offsetWidth; // 确保背景图设置已生效
+    incoming.classList.add('active');
+    outgoing.classList.remove('active');
 
     counter.textContent = `${idx + 1} / ${urls.length}`;
     active = nextActive;
