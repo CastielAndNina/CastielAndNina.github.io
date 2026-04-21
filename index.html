@@ -454,15 +454,15 @@ function variants(base) {
   return EXTS.map(e => `${base}.${e}`);
 }
 const PHOTO_MAP = {
-  heroBg:          variants('hero'),
-  photoMain:       [...variants('photo-main'), ...variants('main')],
-  portraitNina:    [...variants('nina'), ...variants('portrait-nina')],
-  portraitCastiel: [...variants('castiel'), ...variants('portrait-castiel')],
-  colA:            [...variants('collage-a'), ...variants('collage1')],
-  colB:            [...variants('collage-b'), ...variants('collage2')],
-  saveDate:        [...variants('savedate'), ...variants('save-date')],
-  quotePhoto:      [...variants('quote'), ...variants('quote-photo')],
-  tipsPhotoA:      variants('tips-a'),
+  heroBg:          ['hero.jpg'],
+  photoMain:       ['photo-main.jpg'],
+  portraitNina:    ['nina.png'],
+  portraitCastiel: ['castiel.png'],
+  colA:            ['collage-a.png'],
+  colB:            ['collage-b.png'],
+  saveDate:        ['savedate.jpg'],
+  quotePhoto:      ['quote-photo.JPG'],
+  tipsPhotoA:      ['tips-a.jpg'],
 };
 
 function tryImg(src) {
@@ -492,54 +492,35 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
    双缓冲设计：只有 2 个固定 div 交替切换，不创建/删除 DOM，流畅无卡顿
 ════════════════════════════ */
 (function initFilmStrip() {
-  const EXTS     = ['jpg', 'png', 'jpeg'];
-  const INTERVAL = 2000;
+  const FILM_COUNT = 18;   // 修改此数字以增减胶片张数
+  const INTERVAL   = 3000;
 
-  const counter  = document.getElementById('filmCounter');
-  const empty    = document.getElementById('filmEmpty');
-  const slides   = [
+  const counter = document.getElementById('filmCounter');
+  const empty   = document.getElementById('filmEmpty');
+  const slides  = [
     document.getElementById('filmSlideA'),
     document.getElementById('filmSlideB'),
   ];
 
-  const urls   = [];
-  let current  = 0;   // index into urls[]
-  let active   = 0;   // which slide div is currently showing (0 or 1)
-  let timerSet = false;
+  // 直接构建 URL 列表，无需 probe
+  const urls = Array.from({ length: FILM_COUNT }, (_, i) => `images/films/${i + 1}.jpg`);
+  let current = 0;
+  let active  = 0;
 
-  // 先隐藏占位符，探测结束无图才显示回来
+  // 并行预加载所有胶片图片
+  let loaded = 0;
+  urls.forEach(src => {
+    const img = new Image();
+    img.onload = img.onerror = () => {
+      loaded++;
+      if (loaded === urls.length) console.log('[film] all preloaded');
+    };
+    img.src = src;
+  });
+
   empty.style.display = 'none';
-
-  /* ── 探测文件是否存在 ── */
-  function tryLoad(src) {
-    return new Promise(resolve => {
-      const img = new Image();
-      img.onload  = () => resolve(true);
-      img.onerror = () => resolve(false);
-      img.src = src;
-    });
-  }
-
-  async function probe(n) {
-    for (const ext of EXTS) {
-      if (await tryLoad(`images/films/${n}.${ext}`)) {
-        urls.push(`images/films/${n}.${ext}`);
-        // 找到第一张立刻显示，无需等全部探测完
-        if (urls.length === 1) showSlide(0);
-        probe(n + 1);
-        return;
-      }
-    }
-    // 所有扩展名都失败 → 探测结束
-    if (urls.length > 0) {
-      if (urls.length > 1 && !timerSet) {
-        timerSet = true;
-        setInterval(next, INTERVAL);
-      }
-    } else {
-      empty.style.display = 'flex';
-    }
-  }
+  showSlide(0);
+  if (urls.length > 1) setInterval(next, INTERVAL);
 
   /* ── 显示指定帧（transition 淡入淡出） ── */
   function showSlide(idx) {
@@ -561,7 +542,6 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
     showSlide(current);
   }
 
-  probe(1);
 }());
 
 /* ════════════════════════════
