@@ -505,6 +505,7 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
   const urls   = [];
   let current  = 0;   // index into urls[]
   let active   = 0;   // which slide div is currently showing (0 or 1)
+  let timerSet = false;
 
   // 先隐藏占位符，探测结束无图才显示回来
   empty.style.display = 'none';
@@ -523,14 +524,18 @@ Object.entries(PHOTO_MAP).forEach(([id, candidates]) => autoApply(id, candidates
     for (const ext of EXTS) {
       if (await tryLoad(`images/films/${n}.${ext}`)) {
         urls.push(`images/films/${n}.${ext}`);
+        // 找到第一张立刻显示，无需等全部探测完
+        if (urls.length === 1) showSlide(0);
         probe(n + 1);
         return;
       }
     }
     // 所有扩展名都失败 → 探测结束
     if (urls.length > 0) {
-      showSlide(0);
-      if (urls.length > 1) setInterval(next, INTERVAL);
+      if (urls.length > 1 && !timerSet) {
+        timerSet = true;
+        setInterval(next, INTERVAL);
+      }
     } else {
       empty.style.display = 'flex';
     }
